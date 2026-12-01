@@ -1,0 +1,3 @@
+model_A,model_B,errors_A,errors_B,both,frac_A_errors_also_in_B
+decision_tree,mlp,1871,1021,711,0.3800106894708712
+mlp,decision_tree,1021,1871,711,0.6963761018609207

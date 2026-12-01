@@ -1,0 +1,11 @@
+model,true,predicted,count
+decision_tree,Shirt,T-shirt/top,189
+decision_tree,Pullover,Coat,155
+decision_tree,Coat,Pullover,143
+decision_tree,Shirt,Pullover,134
+decision_tree,T-shirt/top,Shirt,113
+mlp,Shirt,T-shirt/top,140
+mlp,Coat,Pullover,86
+mlp,Pullover,Shirt,83
+mlp,Pullover,Coat,76
+mlp,T-shirt/top,Shirt,69

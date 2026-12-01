@@ -43,8 +43,16 @@ save_results("logistic_regression", res, extra={"best_params": {...}, "val_acc":
 | Model | Test accuracy | Macro F1 | Best hyperparameters |
 |---|---|---|---|
 | Decision Tree | 0.8129 | 0.8114 | entropy, max_depth=12, min_samples_leaf=5 |
+| MLP | 0.8979 | 0.8973 | hidden 1024-512, dropout 0.3, weight decay 0, 28 epochs |
 
-See [METHODOLOGY.md](METHODOLOGY.md) for the experimental setup and the decision-tree analysis.
+See [METHODOLOGY.md](METHODOLOGY.md) for the experimental setup and the decision-tree analysis, and [MLP_ANALYSIS.md](MLP_ANALYSIS.md) for the MLP, confusion matrices, misclassified examples and limitations.
+
+## Running the experiments
+```bash
+python decision_tree.py     # ~3-4 min
+python mlp.py               # ~25 min on CPU (PyTorch)
+python error_analysis.py    # confusion matrix per model + error overlap; run after the model scripts
+```
 
 ---
 `mnist_reader.py` and `data/fashion/` come from [zalandoresearch/fashion-mnist](https://github.com/zalandoresearch/fashion-mnist) (MIT License).
