@@ -1,0 +1,50 @@
+# CS178 Project — Fashion-MNIST classification
+
+Team: Aidan, Reise, Charlize, Jacob
+
+## Setup
+```bash
+pip install -r requirements.txt
+```
+The dataset is already in `data/fashion/` (the official Zalando Fashion-MNIST files), so no download is needed.
+
+## Shared code: use this for every model
+`common.py` gives everyone **the same data split and the same metrics**, so our results can be compared directly.
+
+```python
+from common import get_splits, evaluate, print_report, save_results, set_seed
+
+set_seed()
+d = get_splits()            # pixels scaled to [0,1]; use scale=False for raw uint8
+# d["X_train"], d["y_train"]  48,000 images -> fit models
+# d["X_val"],   d["y_val"]    12,000 images -> choose hyperparameters
+# d["X_full"],  d["y_full"]   60,000 = train+val -> refit the final model
+# d["X_test"],  d["y_test"]   official 10,000 test set -> evaluate ONCE at the end
+
+res = evaluate(final_model, d["X_test"], d["y_test"], name="Logistic Regression")
+print_report(res)
+save_results("logistic_regression", res, extra={"best_params": {...}, "val_acc": ...})
+```
+
+`evaluate()` returns accuracy/error, macro precision/recall/F1, per-class metrics, the confusion matrix and the raw test predictions.
+`save_results()` writes `results/<name>.json`. `load_all_results()` and `error_overlap()` are there for the comparison table and the "do classifiers make the same errors?" analysis.
+
+**Rules:** use `SEED = 178` (from `common.py`) for every `random_state`. Never tune on the test set.
+
+## Who owns what
+| Member | Files |
+|---|---|
+| Aidan | `logistic_regression.py`, data exploration |
+| Reise | `common.py` (shared eval + splits), `decision_tree.py`, `METHODOLOGY.md` |
+| Charlize | `random_forest.py`, results aggregation / comparison plots |
+| Jacob | `mlp.py`, confusion matrices / error analysis |
+
+## Current results (official test set)
+| Model | Test accuracy | Macro F1 | Best hyperparameters |
+|---|---|---|---|
+| Decision Tree | 0.8129 | 0.8114 | entropy, max_depth=12, min_samples_leaf=5 |
+
+See [METHODOLOGY.md](METHODOLOGY.md) for the experimental setup and the decision-tree analysis.
+
+---
+`mnist_reader.py` and `data/fashion/` come from [zalandoresearch/fashion-mnist](https://github.com/zalandoresearch/fashion-mnist) (MIT License).
