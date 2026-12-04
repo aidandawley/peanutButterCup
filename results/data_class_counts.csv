@@ -1,0 +1,11 @@
+label,class_name,train_count,val_count,full_train_count
+0,T-shirt/top,4800,1200,6000
+1,Trouser,4800,1200,6000
+2,Pullover,4800,1200,6000
+3,Dress,4800,1200,6000
+4,Coat,4800,1200,6000
+5,Sandal,4800,1200,6000
+6,Shirt,4800,1200,6000
+7,Sneaker,4800,1200,6000
+8,Bag,4800,1200,6000
+9,Ankle boot,4800,1200,6000

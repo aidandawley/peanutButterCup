@@ -34,7 +34,7 @@ save_results("logistic_regression", res, extra={"best_params": {...}, "val_acc":
 ## Who owns what
 | Member | Files |
 |---|---|
-| Aidan | `logistic_regression.py`, data exploration |
+| Aidan | `logistic_regression.py`, `data_exploration.py`, `AIDAN_ANALYSIS.md` |
 | Reise | `common.py` (shared eval + splits), `decision_tree.py`, `METHODOLOGY.md` |
 | Charlize | `random_forest.py`, results aggregation / comparison plots |
 | Jacob | `mlp.py`, confusion matrices / error analysis |
@@ -46,15 +46,29 @@ save_results("logistic_regression", res, extra={"best_params": {...}, "val_acc":
 | Decision Tree | 0.8129 | 0.8114 | entropy, max_depth=12, min_samples_leaf=5 |
 | MLP | 0.8979 | 0.8973 | hidden 1024-512, dropout 0.3, weight decay 0, 28 epochs |
 
-See [METHODOLOGY.md](METHODOLOGY.md) for the experimental setup and the decision-tree analysis, and [MLP_ANALYSIS.md](MLP_ANALYSIS.md) for the MLP, confusion matrices, misclassified examples and limitations.
+See [AIDAN_ANALYSIS.md](AIDAN_ANALYSIS.md) for the dataset, exploration,
+preprocessing, and logistic regression results; [METHODOLOGY.md](METHODOLOGY.md)
+for the experimental setup and decision-tree analysis; and
+[MLP_ANALYSIS.md](MLP_ANALYSIS.md) for the MLP, confusion matrices, misclassified
+examples, and limitations.
 
 ## Running the experiments
 ```bash
+python data_exploration.py     # training examples, class balance, class means, pixel statistics
 python logistic_regression.py  # L2 regularization grid, final metrics, tuning plot
 python decision_tree.py     # ~3-4 min
 python mlp.py               # ~25 min on CPU (PyTorch)
 python error_analysis.py    # confusion matrix per model + error overlap; run after the model scripts
 ```
+
+`data_exploration.py` uses the shared 48,000-image training split for its image
+examples, class means, and pixel histogram. Its class-count table also confirms
+the validation split's balance. Test data contributes to none of its outputs.
+It writes `figures/data_examples.png`, `figures/data_class_balance.png`,
+`figures/data_class_means.png`, and `figures/data_pixel_histogram.png`, plus
+`results/data_class_counts.csv`, `results/data_summary.csv`, and
+`results/data_example_indices.csv`. Example selection uses seed 178, and the
+indices refer to rows of the shared `X_train` array.
 
 `logistic_regression.py` compares `C = {0.001, 0.01, 0.1, 1, 10}` on the shared
 training/validation split using multinomial logistic regression with L2

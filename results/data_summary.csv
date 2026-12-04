@@ -1,0 +1,2 @@
+partition,seed,n_images,n_features,image_height,image_width,dtype,min_pixel,max_pixel,mean_pixel,std_pixel,mean_pixel_scaled,std_pixel_scaled,zero_pixel_fraction,constant_pixel_features,all_zero_images
+train,178,48000,784,28,28,uint8,0,255,72.9216477200255,89.99036695558567,0.28596724596088435,0.35290339982582614,0.5020189466411564,0,0

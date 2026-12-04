@@ -1,0 +1,41 @@
+label,class_name,example,train_index
+0,T-shirt/top,1,36792
+0,T-shirt/top,2,6127
+0,T-shirt/top,3,2390
+0,T-shirt/top,4,27140
+1,Trouser,1,36763
+1,Trouser,2,10041
+1,Trouser,3,42483
+1,Trouser,4,13644
+2,Pullover,1,32538
+2,Pullover,2,35508
+2,Pullover,3,18725
+2,Pullover,4,6019
+3,Dress,1,26169
+3,Dress,2,44026
+3,Dress,3,30478
+3,Dress,4,35493
+4,Coat,1,19579
+4,Coat,2,4580
+4,Coat,3,41305
+4,Coat,4,22260
+5,Sandal,1,17904
+5,Sandal,2,16550
+5,Sandal,3,27883
+5,Sandal,4,37746
+6,Shirt,1,47340
+6,Shirt,2,32837
+6,Shirt,3,45060
+6,Shirt,4,32490
+7,Sneaker,1,8485
+7,Sneaker,2,9146
+7,Sneaker,3,17255
+7,Sneaker,4,4195
+8,Bag,1,45546
+8,Bag,2,10193
+8,Bag,3,39049
+8,Bag,4,38062
+9,Ankle boot,1,5768
+9,Ankle boot,2,43971
+9,Ankle boot,3,21546
+9,Ankle boot,4,22473
