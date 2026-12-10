@@ -57,8 +57,8 @@ Per-class test F1: Trouser 0.99, Bag 0.98, Sandal 0.97, Ankle boot 0.96, Sneaker
 
 ### Do the classifiers make the same errors? (`results/error_overlap.csv`)
 - **The MLP's errors are mostly a subset of the tree's.** 711 test images are misclassified by both models. That is 70% of the MLP's errors but only 38% of the tree's. In other words, the MLP fixes about 1,160 of the tree's mistakes and adds about 310 of its own.
-- **Images both models miss are concentrated in a few classes.** Of the 711 images both get wrong, 249 are Shirts, 124 Pullovers and 103 Coats (`figures/hard_for_all.png`). These look like the inherently hard images for any classifier that works on raw pixels.
-- `error_analysis.py` repeats this automatically for logistic regression and random forest once their `results/*.json` files exist.
+- **The other models also make most of the MLP's mistakes.** Logistic regression also gets 784 of the MLP's 1,021 errors wrong (77%), and the random forest 719 (70%). Only 101 of the MLP's errors are not made by any of the other three models.
+- **Images all four models miss are concentrated in a few classes.** 533 test images are misclassified by all four models (decision tree, logistic regression, MLP and random forest). That is 52% of the MLP's errors. Of these, 186 are Shirts, 88 Pullovers, 80 Coats and 67 T-shirt/tops, so 79% are upper-body garments (`figures/hard_for_all.png`). These look like the inherently hard images for any classifier that works on raw pixels.
 
 ### Misclassified examples (`figures/mlp_misclassified.png`)
 The 24 errors the MLP was most confident about (predicted-class probability ≈ 1.00) fall into three groups:
