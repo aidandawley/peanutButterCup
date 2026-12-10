@@ -1,5 +1,6 @@
 """
 Decision tree classifier for Fashion-MNIST  (owner: Reise)
+#Reise
 
 Methodology (see METHODOLOGY.md):
   1. Grid search over (criterion, max_depth, min_samples_leaf): fit on the
