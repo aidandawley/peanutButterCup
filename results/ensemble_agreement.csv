@@ -1,0 +1,2 @@
+n_models,wrong_by_0_models,wrong_by_1_models,wrong_by_2_models,wrong_by_3_models,wrong_by_4_models,majority_vote_acc,oracle_acc,all_models_agree,acc_when_all_agree
+4,7396,1086,531,454,533,0.8896,0.9467,0.7725,0.957411003236246

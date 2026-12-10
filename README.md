@@ -36,7 +36,7 @@ save_results("logistic_regression", res, extra={"best_params": {...}, "val_acc":
 |---|---|
 | Aidan | `logistic_regression.py`, `data_exploration.py`, `AIDAN_ANALYSIS.md` |
 | Reise | `common.py` (shared eval + splits), `decision_tree.py`, `METHODOLOGY.md` |
-| Charlize | `random_forest.py`, results aggregation / comparison plots |
+| Charlize | `random_forest.py`, `compare_models.py`, `CHARLIZE_ANALYSIS.md` |
 | Jacob | `mlp.py`, confusion matrices / error analysis |
 
 ## Current results (official test set)
@@ -44,13 +44,15 @@ save_results("logistic_regression", res, extra={"best_params": {...}, "val_acc":
 |---|---|---|---|
 | Logistic Regression | 0.8459 | 0.8450 | L2 regularization, C=0.1, lbfgs |
 | Decision Tree | 0.8129 | 0.8114 | entropy, max_depth=12, min_samples_leaf=5 |
+| Random Forest | 0.8791 | 0.8780 | 300 trees, max_features=0.1, unlimited depth, min_samples_leaf=1 |
 | MLP | 0.8979 | 0.8973 | hidden 1024-512, dropout 0.3, weight decay 0, 28 epochs |
 
 See [AIDAN_ANALYSIS.md](AIDAN_ANALYSIS.md) for the dataset, exploration,
 preprocessing, and logistic regression results; [METHODOLOGY.md](METHODOLOGY.md)
 for the experimental setup and decision-tree analysis; and
 [MLP_ANALYSIS.md](MLP_ANALYSIS.md) for the MLP, confusion matrices, misclassified
-examples, and limitations.
+examples, and limitations; and [CHARLIZE_ANALYSIS.md](CHARLIZE_ANALYSIS.md) for the
+random forest, the four-model comparison, significance tests, and results interpretation.
 
 ## Running the experiments
 ```bash
@@ -58,8 +60,22 @@ python data_exploration.py     # training examples, class balance, class means, 
 python logistic_regression.py  # L2 regularization grid, final metrics, tuning plot
 python decision_tree.py     # ~3-4 min
 python mlp.py               # ~25 min on CPU (PyTorch)
+python random_forest.py     # ~20-25 min on an 8-core laptop
 python error_analysis.py    # confusion matrix per model + error overlap; run after the model scripts
+python compare_models.py    # comparison table, significance tests, comparison figures (seconds)
 ```
+
+`random_forest.py` grid-searches `max_features × max_depth × min_samples_leaf`
+(4 × 3 × 3 = 36 configurations, 100 trees each) on the shared train/validation
+split, then picks the number of trees (10–400) on validation, refits on all
+60,000 training images and evaluates the official test set once. Outputs are
+`results/random_forest.json`, `results/rf_grid.csv`, `results/rf_n_estimators.csv`,
+`results/rf_learning_curve.csv` and `figures/rf_*.png`.
+
+`compare_models.py` only reads the saved `results/*.json` files (no refitting,
+no test images). It writes the cross-model table `results/model_comparison.{csv,md}`,
+`results/per_class_f1.csv`, McNemar significance tests `results/mcnemar.csv`,
+`results/ensemble_agreement.csv` and `figures/compare_*.png`.
 
 `data_exploration.py` uses the shared 48,000-image training split for its image
 examples, class means, and pixel histogram. Its class-count table also confirms

@@ -1,3 +1,13 @@
 model_A,model_B,errors_A,errors_B,both,frac_A_errors_also_in_B
+decision_tree,logistic_regression,1871,1541,1001,0.5350080171031534
 decision_tree,mlp,1871,1021,711,0.3800106894708712
+decision_tree,random_forest,1871,1209,970,0.518439337252806
+logistic_regression,decision_tree,1541,1871,1001,0.6495781959766386
+logistic_regression,mlp,1541,1021,784,0.508760545100584
+logistic_regression,random_forest,1541,1209,906,0.5879299156391953
 mlp,decision_tree,1021,1871,711,0.6963761018609207
+mlp,logistic_regression,1021,1541,784,0.7678746327130265
+mlp,random_forest,1021,1209,719,0.7042115572967679
+random_forest,decision_tree,1209,1871,970,0.8023159636062862
+random_forest,logistic_regression,1209,1541,906,0.749379652605459
+random_forest,mlp,1209,1021,719,0.5947063688999172
